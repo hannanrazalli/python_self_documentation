@@ -1,0 +1,7 @@
+txn_id,state,district,property_type,built_up_sqm,price_rm,txn_date,source_batch,remarks,price_clean
+T001,Selangor,Petaling,Condo,95.0,"RM 550,000",2025-07-15,1,normal,550000.0
+T002,Selangor,Petaling,Condo,110.0,"RM 620,000",2025-08-01,1,normal,620000.0
+T003,Selangor,K. Selangor,Terrace,140.0,"RM 480,000",2025-08-10,1,normal,480000.0
+T004,Selangor,Klang,Terrace,0.0,"RM 510,000",2025-09-05,1,missing sqm,510000.0
+T005,Selangor,Petaling,Condo,4200.0,"RM 38,000,000",2025-09-12,1,en bloc 40 units,38000000.0
+T006,Perak,Bandar Baharu,Terrace,120.0,"RM 320,000",2025-09-20,1,normal,320000.0
