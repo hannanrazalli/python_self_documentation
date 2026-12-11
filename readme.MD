@@ -29,9 +29,15 @@ df_merge = df_txn.merge(
 # TO USE FILTER
 df_valid = df_merge[df_merge["built_up_sqm"] > 1]
 
+condo_petaling = df_merged[
+    (df_merged["property_type"] == "Condo")
+    & (df_merged["district"] == "Petaling")
+    & (~df_merged["remarks"].str.contains("En bloc", case=False, na=False)) --> *~ means to exclude the df_merged*
+]
+
 # TO USE AGGREGATIONS
 summary = df_valid.groupby("district").agg(
-    total = ("district", "count"), # ("COLUMN", "AGGREGATION")
+    total = ("district", "count"), *# ("COLUMN", "AGGREGATION")*
     average = ("price", "mean"),
     average = ("price", "median"),
 ).reset_index()
@@ -70,6 +76,6 @@ df["txn"].duplicated().sum()
 df["txn"].duplicated().sum() == 0
 
 # TO GET TIME & DATE
-pd.Timestamp.now()                          --> Date & Time
-pd.Timestamp.today().date()                 --> Date
-pd.to_datetime(df["txn_date"]).dt.date      --> Cast date column to date
+pd.Timestamp.now()                          *--> Date & Time*
+pd.Timestamp.today().date()                 *--> Date*
+pd.to_datetime(df["txn_date"]).dt.date      *--> Cast date column to date*

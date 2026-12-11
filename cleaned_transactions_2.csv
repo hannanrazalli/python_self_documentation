@@ -1,0 +1,8 @@
+txn_id,txn_date,district,property_type,price_rm,built_up_sqm,remarks,price_clean,zone,state
+T001,2025-07-15,Petaling,Condo,"RM 550,000",95,Normal sale,550000.0,Central,Selangor
+T002,2025-08-01,Petaling,Terrace,"RM 720,000",160,Subsale,720000.0,Central,Selangor
+T003,2025-08-10,Hulu Langat,Condo,"RM 410,000",85,Normal sale,410000.0,South-East,Selangor
+T004,2025-09-05,Klang,Semi-D,"RM 950,000",220,Subsale,950000.0,West,Selangor
+T005,2025-09-12,Kuala Selangor,Terrace,"RM 320,000",140,Normal sale,320000.0,North-West,Selangor
+T006,2025-09-20,Kuala Selangor,Condo,"RM 280,000",80,Normal sale,280000.0,North-West,Selangor
+T008,2025-09-25,Petaling,Condo,"RM 12,500,000",850,En bloc bulk purchase,12500000.0,Central,Selangor
