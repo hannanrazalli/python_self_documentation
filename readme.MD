@@ -15,8 +15,25 @@ df_sum = df_price.astype(int).sum()
 # TO SORT VALUES DESCENDING ORDER
 df_sort = df.sort_values("source_batch", ascending=False)
 
+# TO CHECK DUPLICATES (ALMOST LIKE WINDOW FUNCTION SQL)
+df = df.sort_values(by=["txn", "updated_at"], ascending=[True, False])
+
 # TO DROP DUPLICATES
 df_dedup = df.drop_duplicates(subset=["txn_id"], keep="first")
+df["rn"] = df.groupby("txn").cumcount() + 1
+
+df["rank"] = df.groupby("dept")["salary"].rank(method="min", ascending=False)
+df["dense_rank"] = df.groupby("dept")["salary"].rank(method="dense", ascending=False)
+
+df = df.sort_values(by=["customer_id", "order_date"])
+df["prev_amount"] = df.groupby("customer_id")["amount"].shift(1)
+df["next_amount"] = df.groupby("customer_id")["amount"].shift(-1)
+
+### Padanan: SUM(salary) OVER (PARTITION BY dept)
+df["dept_total"] = df.groupby("dept")["salary"].transform("sum")
+
+### Padanan: COUNT(*) OVER (PARTITION BY txn)
+df["txn_count"] = df.groupby("txn")["txn"].transform("count")
 
 # TO MERGE
 df_merge = df_txn.merge(
